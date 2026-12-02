@@ -25,6 +25,7 @@ const siteDescription =
   "Rize calls you, asks one good question about your week and keeps what you say in a private journal. When something's worth sharing, you get a post made from your own words."
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.rize.so'),
   title: 'Rize',
   description: siteDescription,
   openGraph: {

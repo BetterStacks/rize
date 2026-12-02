@@ -18,11 +18,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const username = (await params).username;
 
   // Block requests for static files that might slip through
+  // notFound() here, not only in the page: metadata resolves before the page
+  // streams, so missing profiles get a real 404 status instead of a 200.
   if (isBlockedUsername(username)) {
-    return {
-      title: "Not Found - Rize",
-      description: "Page not found",
-    };
+    notFound();
   }
 
   // Shares the page's cached load, so metadata adds no queries.
@@ -30,10 +29,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Missing and unclaimed profiles get the same metadata.
   if (!user) {
-    return {
-      title: "Not Found - Rize",
-      description: "Page not found",
-    };
+    notFound();
   }
 
   const titleName = user.displayName?.trim() || username;
@@ -41,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return {
     title: `${titleName} | Rize`,
     description: `Explore ${username}'s profile on Rize.`,
+    alternates: { canonical: `/${username}` },
   };
 }
 
